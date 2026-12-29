@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layanan RT Digital — RT 01 / RW 01 · Dusun Pengkol · Jatiroto · Wonogiri</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans (ramah & sangat jelas untuk warga) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       THEME TOKENS & COLOR-SCHEME SYNC
+       Mode Gelap (Default): Obsidian + Slate + Amber + Emerald
+       Mode Terang: Warm Cream / Alabaster + Sharp Dark Text + Amber
+    ===================================================================== */
+    :root,
+    html[data-theme="dark"],
+    html[data-theme="dark"] body {
+      color-scheme: dark;
+      --bg-app: #0b101b;
+      --bg-sidebar: #070b14;
+      --bg-surface: #111827;
+      --bg-surface-2: #1a2335;
+      --bg-header: rgba(11, 16, 27, 0.88);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(245, 158, 11, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --input-bg: #0d1424;
+      --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"],
+    html[data-theme="light"] body {
+      color-scheme: light;
+      --bg-app: #faf8f5;
+      --bg-sidebar: #141923;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f3efe8;
+      --bg-header: rgba(250, 248, 245, 0.92);
+      --border: rgba(30, 41, 59, 0.12);
+      --border-strong: rgba(217, 119, 6, 0.5);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --info: #0284c7;
+      --info-soft: rgba(2, 132, 199, 0.1);
+      --input-bg: #ffffff;
+      --shadow-card: 0 10px 25px -12px rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Komponen Dasar Terharmonisasi */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      border-radius: 1rem;
+    }
+
+    .surface-soft {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.875rem;
+    }
+
+    .app-input,
+    .app-select,
+    .app-textarea {
+      width: 100%;
+      background-color: var(--input-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.625rem 0.875rem;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .app-input:focus,
+    .app-select:focus,
+    .app-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #0b101b;
+      font-weight: 700;
+      border-radius: 0.75rem;
+      padding: 0.6rem 1rem;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: transform 0.15s, filter 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-amber:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      padding: 0.6rem 1rem;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: none;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      border-radius: 0.75rem;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.8125rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-danger-soft {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      font-weight: 600;
+      border-radius: 0.625rem;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+    }
+
+    .btn-danger-soft:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Sidebar tetap gelap agar konsisten di Mode Terang & Gelap */
+    .app-sidebar {
+      background-color: var(--bg-sidebar);
+      color: #e2e8f0;
+      border-right: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.65rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      transition: background-color 0.15s, color 0.15s;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .nav-item.active {
+      background-color: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.35);
+      font-weight: 600;
+    }
+
+    /* Animasi LIVE dot */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #10b981;
+      animation: livePulse 1.8s infinite;
+    }
+
+    /* Scrollbar rapi */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* =====================================================================
+       TIPOGRAFI BERSIH & NYAMAN UNTUK WARGA
+       Menghapus gradient teks menyeluruh agar pengumuman, tabel, dan label
+       sangat mudah dibaca oleh semua usia (termasuk orang tua).
+    ===================================================================== */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    p, label, th, td {
+      color: inherit;
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+      color: #0b101b !important;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      color: #ffffff !important;
+    }
+
+    .btn-danger-soft {
+      color: var(--danger) !important;
+    }
+
+    /* =====================================================================
+       MOBILE-STYLE TEAL AUTH CARD (Referensi Desain Toska Melengkung)
+       Bersih tanpa konflik text-gradient.
+    ===================================================================== */
+    .auth-mobile-card {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 24px 50px -16px rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+    }
+
+    .auth-teal-header {
+      background: linear-gradient(160deg, #1db6aa 0%, #149a90 55%, #0f766e 100%) !important;
+      color: #ffffff !important;
+      padding: 1.5rem 1.5rem 2.75rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .auth-teal-header * {
+      color: #ffffff !important;
+    }
+
+    .auth-curve-body {
+      background-color: #f1f5f9 !important;
+      margin-top: -1.75rem;
+      border-radius: 2rem 2rem 0 0;
+      padding: 1.5rem 1.5rem 1.75rem;
+      position: relative;
+      z-index: 2;
+      color: #0f172a !important;
+    }
+
+    .auth-pill-input {
+      width: 100%;
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9999px;
+      padding: 0.7rem 1.1rem;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .auth-pill-input::placeholder {
+      color: #94a3b8 !important;
+    }
+
+    .auth-pill-input:focus {
+      border-color: #1db6aa;
+      box-shadow: 0 0 0 3px rgba(29, 182, 170, 0.2);
+    }
+
+    .auth-btn-teal {
+      width: 100%;
+      background: linear-gradient(135deg, #149a90 0%, #0f766e 100%) !important;
+      color: #ffffff !important;
+      font-weight: 700;
+      border-radius: 9999px;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 8px 18px -6px rgba(15, 118, 110, 0.55);
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .auth-btn-teal:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .auth-btn-outline {
+      width: 100%;
+      background-color: #ffffff !important;
+      color: #0f766e !important;
+      border: 1.5px solid #0f766e;
+      font-weight: 700;
+      border-radius: 9999px;
+      padding: 0.68rem 1.25rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background-color 0.15s;
+    }
+
+    .auth-btn-outline:hover {
+      background-color: #e6f7f5 !important;
+    }
+
+    .auth-otp-box {
+      width: 2.6rem;
+      height: 3rem;
+      background-color: #ffffff !important;
+      color: #0f766e !important;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.85rem;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .auth-otp-box:focus {
+      border-color: #1db6aa;
+      box-shadow: 0 0 0 3px rgba(29, 182, 170, 0.25);
+    }
+
+    .auth-tab-pill {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: #e2e8f0 !important;
+      border-radius: 9999px;
+      padding: 0.25rem;
+      gap: 0.25rem;
+    }
+
+    .auth-tab-pill button {
+      border-radius: 9999px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: #475569 !important;
+      transition: all 0.15s;
+    }
+
+    .auth-tab-pill button.active {
+      background-color: #0f766e !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 10px -4px rgba(15, 118, 110, 0.5);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =================================================================
+       APP SHELL: DESKTOP SIDEBAR + MAIN AREA
+  ================================================================== -->
+  <div class="flex flex-1 min-h-screen w-full">
+
+    <!-- Desktop Sidebar -->
+    <aside class="app-sidebar hidden lg:flex lg:flex-col w-64 shrink-0 sticky top-0 h-screen overflow-y-auto px-3 py-4">
+      <div class="flex items-center gap-3 px-2 pb-4 mb-3 border-b border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-extrabold text-sm shadow-lg shrink-0">
+          RT01
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-white truncate">Layanan RT Digital</div>
+          <div class="text-[11px] text-slate-400 truncate">Dusun Pengkol · Wonogiri</div>
+        </div>
+      </div>
+
+      <div id="desktopNavContainer" class="flex-1 space-y-4"></div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 px-2">
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 text-[11px] text-slate-400">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-semibold text-amber-400">Layanan Informasi</span>
+          </div>
+          <div>Sistem Layanan Informasi Digital</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobileDrawerBackdrop" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs hidden lg:hidden" onclick="closeMobileDrawer()"></div>
+
+    <!-- Mobile Slide-Over Drawer -->
+    <aside id="mobileDrawer" class="app-sidebar fixed top-0 left-0 z-50 h-full w-72 max-w-[85vw] transform -translate-x-full transition-transform duration-200 ease-out flex flex-col lg:hidden overflow-y-auto px-3 py-4">
+      <div class="flex items-center justify-between px-2 pb-4 mb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-extrabold text-xs">
+            RT01
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white">Layanan RT Digital</div>
+            <div class="text-[10px] text-slate-400">RT 01 / RW 01 · Pengkol</div>
+          </div>
+        </div>
+        <button type="button" onclick="closeMobileDrawer()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Tutup menu">
+          ✕
+        </button>
+      </div>
+      <div id="mobileNavContainer" class="flex-1 space-y-4"></div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Header -->
+      <header class="sticky top-0 z-30 border-b backdrop-blur-md" style="background-color: var(--bg-header); border-color: var(--border);">
+        <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+          <!-- Left: Hamburger + Active Title -->
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button type="button" onclick="openMobileDrawer()" class="lg:hidden btn-ghost !p-2" aria-label="Buka menu navigasi">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+            <div class="min-w-0">
+              <h1 id="headerPageTitle" class="text-sm sm:text-base font-bold truncate" style="color: var(--text-primary);">Beranda</h1>
+              <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] truncate" style="color: var(--text-secondary);">
+                <span class="font-semibold text-amber-500">Sistem Layanan Informasi Digital</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Theme Toggle, QRIS, Auth Button -->
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="btn-ghost !px-2.5 !py-2 text-xs" title="Ubah Tema Terang / Gelap">
+              <span id="themeToggleIcon">☀️</span>
+              <span class="hidden md:inline" id="themeToggleLabel">Terang</span>
+            </button>
+            <button type="button" onclick="openQrisModal()" class="btn-ghost !px-2.5 !py-2 text-xs">
+              <span>📱</span>
+              <span class="hidden sm:inline">QRIS</span>
+            </button>
+            <button type="button" id="headerAuthBtn" onclick="navigateTo('auth')" class="btn-amber !px-3 !py-2 text-xs">
+              Masuk / Akun
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Page Viewport -->
+      <main id="pageContent" class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-24 lg:pb-10">
+        <!-- Konten dirender secara dinamis oleh renderPage() -->
+      </main>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MOBILE BOTTOM NAVIGATION (4 Menu Cepat)
+  ================================================================== -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t backdrop-blur-md" style="background-color: var(--bg-header); border-color: var(--border);">
+    <div class="grid grid-cols-4 h-16 max-w-md mx-auto">
+      <button type="button" onclick="navigateTo('beranda')" data-bottom-nav="beranda" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium">
+        <span class="text-lg leading-none">🏠</span>
+        <span>Beranda</span>
+      </button>
+      <button type="button" onclick="navigateTo('iuran')" data-bottom-nav="iuran" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium">
+        <span class="text-lg leading-none">💳</span>
+        <span>Iuran</span>
+      </button>
+      <button type="button" onclick="navigateTo('surat')" data-bottom-nav="surat" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium">
+        <span class="text-lg leading-none">📄</span>
+        <span>Surat</span>
+      </button>
+      <button type="button" onclick="navigateTo('aduan')" data-bottom-nav="aduan" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium">
+        <span class="text-lg leading-none">📢</span>
+        <span>Aduan</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =================================================================
+       MODAL QRIS (Tersinkronisasi dengan Tarif Panel Admin)
+  ================================================================== -->
+  <div id="qrisModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+    <div class="surface-card w-full max-w-sm p-5 relative">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 mb-1">Pembayaran Resmi</span>
+          <h3 class="text-lg font-bold">QRIS-RT01-PENGKOL</h3>
+          <p class="text-xs" style="color: var(--text-secondary);">RT 01 / RW 01 · Dusun Pengkol · Jatiroto · Wonogiri</p>
+        </div>
+        <button type="button" onclick="closeQrisModal()" class="btn-ghost !p-1.5" aria-label="Tutup modal QRIS">✕</button>
+      </div>
+
+      <!-- SVG QR Code Acuan Bersih -->
+      <div class="bg-white rounded-2xl p-4 flex flex-col items-center justify-center border border-slate-200 mb-4">
+        <div class="w-full flex items-center justify-between text-[10px] font-extrabold text-slate-800 mb-2">
+          <span>QRIS STANDAR</span>
+          <span class="text-emerald-600">NMID: ID10260010101</span>
+        </div>
+        <svg viewBox="0 0 120 120" class="w-44 h-44 text-slate-900" aria-label="QR Code Acuan RT 01 Pengkol">
+          <rect width="120" height="120" fill="#ffffff"/>
+          <!-- Finder Top Left -->
+          <rect x="6" y="6" width="30" height="30" fill="none" stroke="#0f172a" stroke-width="6"/>
+          <rect x="15" y="15" width="12" height="12" fill="#0f172a"/>
+          <!-- Finder Top Right -->
+          <rect x="84" y="6" width="30" height="30" fill="none" stroke="#0f172a" stroke-width="6"/>
+          <rect x="93" y="15" width="12" height="12" fill="#0f172a"/>
+          <!-- Finder Bottom Left -->
+          <rect x="6" y="84" width="30" height="30" fill="none" stroke="#0f172a" stroke-width="6"/>
+          <rect x="15" y="93" width="12" height="12" fill="#0f172a"/>
+          <!-- Data pattern -->
+          <rect x="46" y="8" width="8" height="8" fill="#0f172a"/>
+          <rect x="62" y="8" width="8" height="8" fill="#0f172a"/>
+          <rect x="46" y="22" width="8" height="16" fill="#0f172a"/>
+          <rect x="62" y="22" width="12" height="8" fill="#0f172a"/>
+          <rect x="8" y="46" width="16" height="8" fill="#0f172a"/>
+          <rect x="30" y="46" width="8" height="16" fill="#0f172a"/>
+          <rect x="46" y="46" width="24" height="24" fill="#d97706" rx="4"/>
+          <text x="58" y="62" font-size="11" font-weight="800" text-anchor="middle" fill="#ffffff">RT01</text>
+          <rect x="78" y="46" width="10" height="10" fill="#0f172a"/>
+          <rect x="96" y="46" width="16" height="8" fill="#0f172a"/>
+          <rect x="8" y="62" width="10" height="10" fill="#0f172a"/>
+          <rect x="78" y="62" width="16" height="8" fill="#0f172a"/>
+          <rect x="102" y="62" width="10" height="18" fill="#0f172a"/>
+          <rect x="46" y="78" width="8" height="18" fill="#0f172a"/>
+          <rect x="62" y="78" width="18" height="8" fill="#0f172a"/>
+          <rect x="86" y="78" width="8" height="14" fill="#0f172a"/>
+          <rect x="46" y="102" width="20" height="10" fill="#0f172a"/>
+          <rect x="74" y="96" width="12" height="16" fill="#0f172a"/>
+          <rect x="94" y="98" width="18" height="14" fill="#0f172a"/>
+        </svg>
+        <div class="mt-2 text-center">
+          <div class="text-[11px] font-semibold text-slate-600">Tarif Acuan Iuran Bulanan</div>
+          <div id="qrisNominalText" class="text-xl font-extrabold text-amber-600">Rp 25.000</div>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-center mb-4" style="color: var(--text-secondary);">
+        Ini adalah tampilan acuan. Untuk produksi, ganti SVG dengan gambar QRIS resmi dari bank penerbit RT 01.
+      </p>
+
+      <div class="flex gap-2">
+        <button type="button" onclick="copyText('QRIS-RT01-PENGKOL', 'Kode QRIS disalin!')" class="btn-ghost flex-1">Salin Kode</button>
+        <button type="button" onclick="closeQrisModal()" class="btn-amber flex-1">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL KONFIRMASI HAPUS (Pengganti confirm() bawaan browser)
+  ================================================================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+    <div class="surface-card w-full max-w-sm p-5">
+      <div class="w-11 h-11 rounded-2xl bg-red-500/15 text-red-500 flex items-center justify-center text-xl mb-3">
+        🗑️
+      </div>
+      <h3 id="confirmModalTitle" class="text-base font-bold mb-1">Konfirmasi Hapus</h3>
+      <p id="confirmModalMessage" class="text-sm mb-5" style="color: var(--text-secondary);">Apakah Anda yakin ingin menghapus data ini?</p>
+      <div class="flex gap-2 justify-end">
+        <button type="button" onclick="closeConfirmModal()" class="btn-ghost">Batal</button>
+        <button type="button" id="confirmModalActionBtn" class="btn-emerald !bg-red-600 hover:!bg-red-700" style="background: #dc2626;">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       TOAST NOTIFICATION CONTAINER (Pengganti alert())
+  ================================================================== -->
+  <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-4 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- =================================================================
+       MAIN JAVASCRIPT APPLICATION
+  ================================================================== -->
+  <script>
+    'use strict';
+
+    const STORAGE_KEY = 'pengkol_rt01_cloud_os_v2';
+
+    // Global navigation handler so inline onclick="navigateTo(...)" always works
+    window.navigateTo = function (pageId) {
+      if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
+      if (typeof currentPage !== 'undefined') {
+        currentPage = pageId || 'beranda';
+      }
+      if (typeof renderNavigation === 'function') renderNavigation();
+      if (typeof renderPage === 'function') renderPage();
+      const titleEl = document.getElementById('headerPageTitle');
+      if (titleEl && typeof NAV_GROUPS !== 'undefined' && Array.isArray(NAV_GROUPS)) {
+        for (const group of NAV_GROUPS) {
+          const found = group.items.find((i) => i.id === pageId);
+          if (found) {
+            titleEl.textContent = found.label;
+            break;
+          }
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    const GALLERY_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">' +
+      '<rect width="600" height="360" fill="#1e293b"/>' +
+      '<rect x="20" y="20" width="560" height="320" rx="16" stroke="#475569" stroke-width="2" stroke-dasharray="8 8"/>' +
+      '<circle cx="250" cy="145" r="24" fill="#f59e0b"/>' +
+      '<path d="M180 250l85-85 55 55 45-45 75 75H180z" fill="#334155"/>' +
+      '<text x="300" y="295" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="16" font-weight="600">Gambar Tidak Tersedia</text>' +
+      '</svg>'
+    );
+
+    /* -----------------------------------------------------------------
+       1. NAVIGASI 18 MODUL PORTAL RT
+    ------------------------------------------------------------------ */
+    const NAV_GROUPS = [
+      {
+        label: 'Utama & Informasi',
+        items: [
+          { id: 'beranda', label: 'Beranda', icon: '🏠' },
+          { id: 'berita', label: 'Berita Sosmed', icon: '🔥' },
+          { id: 'pengurus', label: 'Pengurus', icon: '👥' },
+          { id: 'peta', label: 'Peta Wilayah', icon: '🗺️' },
+          { id: 'pengumuman', label: 'Pengumuman', icon: '📣' },
+          { id: 'agenda', label: 'Agenda', icon: '📅' },
+          { id: 'ronda', label: 'Jadwal Ronda', icon: '🛡️' },
+        ],
+      },
+      {
+        label: 'Keuangan & Layanan',
+        items: [
+          { id: 'iuran', label: 'Iuran Warga', icon: '💳' },
+          { id: 'kas', label: 'Laporan Kas', icon: '💰' },
+          { id: 'umkm', label: 'UMKM Warga', icon: '🏪' },
+          { id: 'surat', label: 'Layanan Surat', icon: '📄' },
+          { id: 'tamu', label: 'Lapor Tamu', icon: '📝' },
+          { id: 'aduan', label: 'Aduan Warga', icon: '📢' },
+          { id: 'galeri', label: 'Galeri', icon: '🖼️' },
+          { id: 'darurat', label: 'Kontak Darurat', icon: '🚨' },
+        ],
+      },
+      {
+        label: 'Akun & Admin',
+        items: [
+          { id: 'auth', label: 'Masuk / Akun', icon: '🔐' },
+          { id: 'admin', label: 'Panel Admin', icon: '⚙️' },
+          { id: 'log', label: 'Log Admin', icon: '📋' },
+        ],
+      },
+    ];
+
+    const DEFAULT_STATE = {
+      tarifIuran: 25000,
+      currentUser: null,
+      wargaAccounts: [
+        { nik: '3312010101900001', nama: 'Budi Santoso', email: 'budi.warga01@gmail.com', password: 'password123', verified: true },
+      ],
+      deviceSessions: [],
+      logs: [
+        { id: 'log-1', waktu: '2026-12-29 08:00:00', aksi: 'Sistem Layanan Informasi Digital RT 01 siap digunakan.' },
+      ],
+      berita: [
+        {
+          id: 'b-1',
+          kategori: 'Wonogiri Update',
+          media: 'Radar Solo',
+          waktu: '29 Des 2026',
+          judul: 'Buntut Kabel Semrawut dan Makan Korban, Bupati Wonogiri Bakal Panggil Penyedia WiFi',
+          ringkasan: 'Menyusul insiden kabel WiFi menjuntai yang melukai warga, Bupati Wonogiri berencana memanggil seluruh penyedia layanan internet untuk penertiban jaringan kabel di jalan raya.',
+          url: 'https://radarsolo.jawapos.com/wonogiri/2612290027/buntut-kabel-semrawut-dan-makan-korban-bupati-wonogiri-bakal-panggil-penyedia-wifi',
+        },
+        {
+          id: 'b-2',
+          kategori: 'Kebencanaan',
+          media: 'TribunSolo',
+          waktu: '29 Des 2026',
+          judul: 'BPBD Wonogiri Minta Pemudik Waspada, JLK dan Jalur Pegunungan Rawan Longsor',
+          ringkasan: 'Di musim mudik akhir tahun, BPBD Wonogiri mengimbau pengendara dan warga mewaspadai potensi tanah longsor di Jalur Lintas Selatan (JLK) dan ruas pegunungan.',
+          url: 'https://solo.tribunnews.com/solo-raya/356433/bpbd-wonogiri-minta-pemudik-waspada-jlk-dan-jalur-pegunungan-rawan-longsor',
+        },
+        {
+          id: 'b-3',
+          kategori: 'Pemerintahan',
+          media: 'Solopos',
+          waktu: '28 Des 2026',
+          judul: '24 Petahana dan 26 Kades Baru di Wonogiri Resmi Dilantik',
+          ringkasan: 'Sebanyak 50 kepala desa terpilih di Kabupaten Wonogiri—terdiri dari 24 petahana dan 26 wajah baru—resmi dilantik untuk memperkuat pelayanan publik tingkat desa.',
+          url: 'https://solopos.espos.id/24-petahana-dan-26-kades-baru-di-wonogiri-resmi-dilantik-2278721',
+        },
+        {
+          id: 'b-4',
+          kategori: 'Jatiroto',
+          media: 'Radar Solo',
+          waktu: '26 Des 2026',
+          judul: 'Kabel WiFi Menjuntai di Jalan Raya Ketonggo Wonogiri, Dua Pengendara Motor Terluka',
+          ringkasan: 'Dua pengendara motor warga Kecamatan Jatiroto mengalami luka setelah terjatuh akibat tersangkut kabel WiFi yang menjuntai rendah di Jalan Raya Ketonggo.',
+          url: 'https://radarsolo.jawapos.com/wonogiri/2612260026/kabel-wifi-menjuntai-di-jalan-raya-ketonggo-wonogiri-dua-pengendara-motor-terluka',
+        },
+      ],
+      pengurus: [
+        { id: 'p-1', jabatan: 'Ketua RT 01', nama: 'Bpk. Sutrisno', kontak: '0812-3456-7890' },
+        { id: 'p-2', jabatan: 'Sekretaris', nama: 'Ibu Sri Wahyuni', kontak: '0813-4567-8901' },
+        { id: 'p-3', jabatan: 'Bendahara', nama: 'Bpk. Hendro Wijaya', kontak: '0852-9876-5432' },
+      ],
+      pengumuman: [
+        { id: 'pg-1', tanggal: '2026-12-28', judul: 'Kerja Bakti Bersih Saluran Air', isi: 'Diharapkan seluruh warga RT 01 hadir Minggu pagi pukul 07.00 WIB membawa peralatan masing-masing.' },
+      ],
+      agenda: [
+        { id: 'ag-1', tanggal: '2027-01-03', judul: 'Rapat Rutin Bulanan & Arisan RT', lokasi: 'Rumah Bpk. Ketua RT' },
+      ],
+      ronda: [
+        { id: 'rn-1', hari: 'Senin', regu: 'Bpk. Budi, Bpk. Joko, Mas Andi' },
+        { id: 'rn-2', hari: 'Selasa', regu: 'Bpk. Slamet, Bpk. Darno, Mas Riko' },
+        { id: 'rn-3', hari: 'Rabu', regu: 'Bpk. Wahyu, Bpk. Tugino, Mas Dimas' },
+      ],
+      iuran: [
+        { id: 'iu-1', nama: 'Budi Santoso', bulan: 'Desember 2026', nominal: 25000, status: 'Lunas' },
+        { id: 'iu-2', nama: 'Siti Aminah', bulan: 'Desember 2026', nominal: 25000, status: 'Belum' },
+        { id: 'iu-3', nama: 'Joko Prasetyo', bulan: 'Desember 2026', nominal: 25000, status: 'Lunas' },
+      ],
+      kas: [
+        { id: 'ks-1', tanggal: '2026-12-01', tipe: 'Masuk', keterangan: 'Saldo Awal Bulan Desember', nominal: 2450000 },
+        { id: 'ks-2', tanggal: '2026-12-10', tipe: 'Keluar', keterangan: 'Perbaikan Lampu Jalan Gang Melati', nominal: 150000 },
+      ],
+      umkm: [
+        { id: 'um-1', nama: 'Warung Makan Mbak Yanti', pemilik: 'Ibu Yanti', kategori: 'Kuliner', kontak: '0812-2233-4455' },
+        { id: 'um-2', nama: 'Bengkel Motor Jaya', pemilik: 'Bpk. Eko', kategori: 'Jasa', kontak: '0856-7788-9900' },
+      ],
+      surat: [
+        { id: 'sr-1', tanggal: '2026-12-27', pemohon: 'Budi Santoso', jenis: 'Surat Pengantar KTP/KK', status: 'Diproses' },
+      ],
+      tamu: [
+        { id: 'tm-1', tanggal: '2026-12-28', nama: 'Rendra Pratama', keperluan: 'Kunjungan keluarga Bpk. Slamet (2 hari)' },
+      ],
+      aduan: [
+        { id: 'ad-1', tanggal: '2026-12-26', pelapor: 'Warga Blok 2', isi: 'Lampu penerangan dekat pertigaan redup.', status: 'Menunggu' },
+      ],
+      galeri: [
+        { id: 'gl-1', judul: 'Gotong Royong RT 01', url: 'https://placehold.co/600x360/1e293b/f59e0b?text=Gotong+Royong+RT+01' },
+      ],
+      darurat: [
+        { id: 'dr-1', instansi: 'Poskamling RT 01', nomor: '0812-3456-7890' },
+        { id: 'dr-2', instansi: 'Puskesmas Jatiroto', nomor: '(0273) 531234' },
+        { id: 'dr-3', instansi: 'Polsek / Damkar Wonogiri', nomor: '110 / 113' },
+      ],
+    };
+
+    let state = (function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+        if (!Array.isArray(merged.berita) || merged.berita.length === 0) {
+          merged.berita = JSON.parse(JSON.stringify(DEFAULT_STATE.berita));
+        }
+        return merged;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    })();
+
+    let currentPage = 'beranda';
+    let authScreen = 'login';
+    let authLoginMode = 'password';
+    let pendingOtp = null;
+    let otpTimerInterval = null;
+    let otpSecondsLeft = 300;
+    let confirmCallback = null;
+    let beritaQuery = '';
+    let iuranFilter = 'Semua';
+
+    /* -----------------------------------------------------------------
+       UTILITAS UI: TEMA, DRAWER, MODAL, TOAST, CLIPBOARD
+    ------------------------------------------------------------------ */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      const icon = document.getElementById('themeToggleIcon');
+      const label = document.getElementById('themeToggleLabel');
+      if (icon) icon.textContent = next === 'light' ? '🌙' : '☀️';
+      if (label) label.textContent = next === 'light' ? 'Gelap' : 'Terang';
+    }
+
+    function openMobileDrawer() {
+      document.getElementById('mobileDrawer')?.classList.remove('-translate-x-full');
+      document.getElementById('mobileDrawerBackdrop')?.classList.remove('hidden');
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById('mobileDrawer')?.classList.add('-translate-x-full');
+      document.getElementById('mobileDrawerBackdrop')?.classList.add('hidden');
+    }
+
+    function openQrisModal() {
+      const nom = document.getElementById('qrisNominalText');
+      if (nom) nom.textContent = formatRupiah(state.tarifIuran);
+      const m = document.getElementById('qrisModal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeQrisModal() {
+      const m = document.getElementById('qrisModal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title || 'Konfirmasi';
+      document.getElementById('confirmModalMessage').textContent = message || 'Apakah Anda yakin?';
+      confirmCallback = onConfirm;
+      const m = document.getElementById('confirmModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('confirmModalActionBtn').onclick = () => {
+        const fn = confirmCallback;
+        closeConfirmModal();
+        if (typeof fn === 'function') fn();
+      };
+    }
+
+    function closeConfirmModal() {
+      confirmCallback = null;
+      const m = document.getElementById('confirmModal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        warning: 'bg-amber-500 text-slate-950 border-amber-400',
+        error: 'bg-red-600 text-white border-red-500',
+        info: 'bg-slate-800 text-white border-slate-700',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs font-semibold shadow-xl transition-all duration-200 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    function copyText(text, msg = 'Disalin!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg, 'success');
+      } catch (e) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      ta.remove();
+    }
+
+    function isSafeUrl(url) {
+      return /^https?:\/\//i.test(String(url || '').trim());
+    }
+
+    function updateHeaderAuth() {
+      const btn = document.getElementById('headerAuthBtn');
+      if (!btn) return;
+      if (state.currentUser) {
+        btn.textContent = state.currentUser.role === 'admin' ? 'Admin RT' : state.currentUser.name.split(' ')[0];
+      } else {
+        btn.textContent = 'Masuk / Akun';
+      }
+    }
+
+    function stopOtpTimer() {
+      if (otpTimerInterval) {
+        clearInterval(otpTimerInterval);
+        otpTimerInterval = null;
+      }
+    }
+
+    function startOtpTimer(seconds = 300) {
+      stopOtpTimer();
+      otpSecondsLeft = seconds;
+      const updateDisplay = () => {
+        const el = document.getElementById('otpTimerDisplay');
+        if (!el) return;
+        const m = String(Math.floor(otpSecondsLeft / 60)).padStart(2, '0');
+        const s = String(otpSecondsLeft % 60).padStart(2, '0');
+        el.textContent = `${m}:${s}`;
+      };
+      updateDisplay();
+      otpTimerInterval = setInterval(() => {
+        if (otpSecondsLeft <= 0) {
+          stopOtpTimer();
+          return;
+        }
+        otpSecondsLeft--;
+        updateDisplay();
+      }, 1000);
+    }
+
+    function triggerGoogleOtp(emailInputId) {
+      const input = document.getElementById(emailInputId);
+      const email = input ? input.value.trim() : 'budi.warga01@gmail.com';
+      if (!email || !email.includes('@')) {
+        return showToast('Masukkan email Google yang valid.', 'warning');
+      }
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      pendingOtp = { email, code, provider: 'Google' };
+      authScreen = 'otp';
+      renderPage();
+      startOtpTimer(300);
+      showToast(`Kode OTP simulasi dikirim ke ${email}: ${code}`, 'success');
+    }
+
+    function verifyOtpCode(event) {
+      event.preventDefault();
+      if (!pendingOtp) return;
+      const entered = Array.from(document.querySelectorAll('.auth-otp-box')).map((i) => i.value.trim()).join('');
+      if (entered.length !== 6) return showToast('Masukkan 6 digit kode OTP.', 'warning');
+      if (entered !== pendingOtp.code) return showToast('Kode OTP tidak cocok.', 'error');
+      stopOtpTimer();
+      state.currentUser = {
+        name: pendingOtp.email.split('@')[0],
+        email: pendingOtp.email,
+        provider: pendingOtp.provider,
+        role: 'warga',
+        verified: true,
+      };
+      recordDeviceLogin(state.currentUser);
+      addLog(`Warga login via Google OTP: ${pendingOtp.email}`);
+      pendingOtp = null;
+      authScreen = 'login';
+      saveState();
+      updateHeaderAuth();
+      showToast('Verifikasi OTP berhasil! Selamat datang.', 'success');
+      renderNavigation();
+      navigateTo('beranda');
+    }
+
+    function submitSignupAccount(event) {
+      event.preventDefault();
+      const nama = document.getElementById('regNama').value.trim();
+      const nik = document.getElementById('regNik').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      if (!nama || !email || !password) return showToast('Lengkapi semua kolom pendaftaran.', 'warning');
+      if (!/^\d{16}$/.test(nik)) return showToast('NIK harus tepat 16 digit angka.', 'warning');
+      if (!Array.isArray(state.wargaAccounts)) state.wargaAccounts = [];
+      state.wargaAccounts.push({ nik, nama, email, password, verified: true });
+      addLog(`Pendaftaran akun warga baru: ${nama} (${nik})`);
+      saveState();
+      authScreen = 'login';
+      showToast('Akun berhasil dibuat! Silakan masuk.', 'success');
+      renderPage();
+    }
+
+    function submitResetPassword(event) {
+      event.preventDefault();
+      const email = document.getElementById('resetEmail').value.trim();
+      const newPass = document.getElementById('resetNewPass').value;
+      if (!email || !newPass) return showToast('Isi email/NIK dan sandi baru.', 'warning');
+      const acc = (state.wargaAccounts || []).find(
+        (a) => a.email.toLowerCase() === email.toLowerCase() || a.nik === email
+      );
+      if (!acc) return showToast('Akun warga tidak ditemukan.', 'error');
+      acc.password = newPass;
+      addLog(`Perubahan sandi akun: ${acc.nama}`);
+      saveState();
+      authScreen = 'login';
+      showToast('Sandi akun berhasil diperbarui!', 'success');
+      renderPage();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQrisModal();
+        closeConfirmModal();
+        closeMobileDrawer();
+      }
+    });
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function getNowTimestamp() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function addLog(aksi) {
+      if (!Array.isArray(state.logs)) state.logs = [];
+      state.logs.unshift({
+        id: 'log-' + Date.now(),
+        waktu: getNowTimestamp(),
+        aksi: String(aksi || ''),
+      });
+      if (state.logs.length > 100) state.logs.pop();
+    }
+
+    function detectDeviceName() {
+      const ua = navigator.userAgent || '';
+      let os = 'Perangkat Lain';
+      if (/Windows/i.test(ua)) os = 'Windows';
+      else if (/Android/i.test(ua)) os = 'Android';
+      else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+      else if (/Mac OS X/i.test(ua)) os = 'macOS';
+      else if (/Linux/i.test(ua)) os = 'Linux';
+      let browser = 'Browser';
+      if (/Edg\//i.test(ua)) browser = 'Edge';
+      else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+      else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+      else if (/Safari\//i.test(ua)) browser = 'Safari';
+      return `${browser} · ${os}`;
+    }
+
+    function recordDeviceLogin(user) {
+      if (!Array.isArray(state.deviceSessions)) state.deviceSessions = [];
+      const id = 'sess-' + Date.now();
+      user.sessionId = id;
+      state.deviceSessions.unshift({
+        id,
+        userName: user.name || 'Warga',
+        email: user.email || '-',
+        role: user.role || 'warga',
+        deviceName: detectDeviceName(),
+        loginTime: getNowTimestamp(),
+        logoutTime: '-',
+        status: 'Aktif',
+      });
+      if (state.deviceSessions.length > 50) state.deviceSessions.pop();
+    }
+
+    function recordDeviceLogout(sessionId, statusText = 'Keluar') {
+      if (!sessionId || !Array.isArray(state.deviceSessions)) return;
+      const s = state.deviceSessions.find((item) => item.id === sessionId);
+      if (s && s.status === 'Aktif') {
+        s.logoutTime = getNowTimestamp();
+        s.status = statusText;
+      }
+    }
+
+    function forceLogoutDevice(sessionId) {
+      openConfirmModal('Logout Paksa Perangkat', 'Keluarkan sesi perangkat ini dari sistem?', () => {
+        recordDeviceLogout(sessionId, 'Dikeluarkan Admin');
+        addLog(`Admin melakukan logout paksa pada sesi ${sessionId}`);
+        saveState();
+        showToast('Perangkat berhasil dikeluarkan.', 'success');
+        renderPage();
+      });
+    }
+
+    function updateTarifIuran(event) {
+      event.preventDefault();
+      const input = document.getElementById('adminTarifInput');
+      const val = Number(input ? input.value : state.tarifIuran);
+      if (!val || val < 1000) return showToast('Nominal tarif tidak valid.', 'warning');
+      state.tarifIuran = val;
+      addLog(`Admin mengubah tarif acuan iuran menjadi ${formatRupiah(val)}`);
+      saveState();
+      showToast(`Tarif iuran & QRIS diperbarui ke ${formatRupiah(val)}`, 'success');
+    }
+
+    function buildNavHtml() {
+      const isAdmin = state.currentUser && state.currentUser.role === 'admin';
+      return NAV_GROUPS.map((group) => {
+        const filteredItems = group.items.filter((item) => {
+          if (item.id === 'admin' || item.id === 'log') return isAdmin;
+          return true;
+        });
+        if (filteredItems.length === 0) return '';
+        const itemsHtml = filteredItems
+          .map((item) => {
+            const active = item.id === currentPage ? 'active' : '';
+            return `
+              <button type="button" onclick="navigateTo('${item.id}')" class="nav-item ${active}">
+                <span class="text-base leading-none">${item.icon}</span>
+                <span class="truncate">${escapeHtml(item.label)}</span>
+              </button>
+            `;
+          })
+          .join('');
+        return `
+          <div>
+            <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">${escapeHtml(group.label)}</div>
+            <div class="space-y-0.5">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitLoginPassword(event) {
+      event.preventDefault();
+      const identity = document.getElementById('loginIdentity').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      if (!identity || !pass) return showToast('Isi Email/NIK dan sandi akun.', 'warning');
+
+      // Cek demo admin juga
+      if (identity === 'admin' && pass === 'admin123') {
+        state.currentUser = { name: 'Administrator RT 01', email: 'admin@pengkol.rt01', role: 'admin', provider: 'Admin', verified: true };
+        recordDeviceLogin(state.currentUser);
+        addLog('Admin berhasil login ke Panel Admin.');
+        saveState();
+        updateHeaderAuth();
+        showToast('Selamat datang, Administrator RT 01!', 'success');
+        return navigateTo('admin');
+      }
+
+      const acc = (state.wargaAccounts || []).find(
+        (a) => a.email.toLowerCase() === identity.toLowerCase() || a.nik === identity
+      );
+      if (!acc) {
+        return showToast('Akun tidak ditemukan. Silakan Buat Akun Baru.', 'error');
+      }
+      if (acc.password && acc.password !== pass) {
+        return showToast('Sandi salah. Gunakan menu Lupa / Ubah Sandi.', 'error');
+      }
+
+      state.currentUser = {
+        name: acc.nama,
+        email: acc.email,
+        nik: acc.nik,
+        provider: 'Sandi Akun',
+        role: 'warga',
+        verified: !!acc.verified,
+      };
+      recordDeviceLogin(state.currentUser);
+      addLog(`Warga login (Sandi): ${acc.nama} (${acc.email})`);
+      saveState();
+      updateHeaderAuth();
+      showToast(`Selamat datang kembali, ${acc.nama}!`, 'success');
+      renderNavigation();
+      renderPage();
+    }
+
+    function submitLoginNikOnly(event) {
+      event.preventDefault();
+      const nik = (document.getElementById('loginNikOnly') || {}).value || '';
+      const nama = (document.getElementById('loginNamaOnly') || {}).value || '';
+      const cleanNik = nik.trim();
+      const cleanNama = nama.trim();
+      if (!/^\d{16}$/.test(cleanNik)) return showToast('NIK harus 16 digit angka.', 'warning');
+      if (!cleanNama) return showToast('Masukkan nama lengkap warga.', 'warning');
+      let acc = (state.wargaAccounts || []).find((a) => a.nik === cleanNik);
+      if (!acc) {
+        acc = {
+          nik: cleanNik,
+          nama: cleanNama,
+          email: cleanNik + '@warga.pengkol.rt01',
+          password: '',
+          verified: false,
+        };
+        if (!Array.isArray(state.wargaAccounts)) state.wargaAccounts = [];
+        state.wargaAccounts.push(acc);
+      }
+      state.currentUser = {
+        name: acc.nama,
+        email: acc.email,
+        nik: acc.nik,
+        provider: 'NIK Cepat',
+        role: 'warga',
+        verified: !!acc.verified,
+      };
+      recordDeviceLogin(state.currentUser);
+      saveState();
+      updateHeaderAuth();
+      showToast(`Berhasil masuk sebagai ${acc.nama}!`, 'success');
+      renderNavigation();
+      renderPage();
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('adminUserInput').value.trim();
+      const pass = document.getElementById('adminPassInput').value.trim();
+      if (user === 'admin' && pass === 'admin123') {
+        state.currentUser = { name: 'Administrator RT 01', email: 'admin@pengkol.rt01', role: 'admin', provider: 'Admin', verified: true };
+        recordDeviceLogin(state.currentUser);
+        addLog('Admin berhasil login ke Panel Admin.');
+        saveState();
+        updateHeaderAuth();
+        showToast('Selamat datang, Administrator RT 01!', 'success');
+        navigateTo('admin');
+      } else {
+        showToast('Username atau sandi Admin salah (demo: admin / admin123).', 'error');
+      }
+    }
+
+    function logoutUser() {
+      if (state.currentUser) {
+        recordDeviceLogout(state.currentUser.sessionId, 'Keluar');
+        addLog(`Logout: ${state.currentUser.email}`);
+      }
+      state.currentUser = null;
+      pendingOtp = null;
+      stopOtpTimer();
+      authScreen = 'login';
+      saveState();
+      updateHeaderAuth();
+      showToast('Anda telah keluar dari akun.', 'info');
+      renderNavigation();
+      renderPage();
+    }
+
+    function renderNavigation() {
+      const html = buildNavHtml();
+      const desk = document.getElementById('desktopNavContainer');
+      const mob = document.getElementById('mobileNavContainer');
+      if (desk) desk.innerHTML = html;
+      if (mob) mob.innerHTML = html;
+    }
+
+    function renderPage() {
+      const container = document.getElementById('pageContent');
+      if (!container) return;
+
+      switch (currentPage) {
+        case 'beranda': {
+          const totalMasuk = state.kas.filter((k) => k.tipe === 'Masuk').reduce((a, b) => a + Number(b.nominal || 0), 0);
+          const totalKeluar = state.kas.filter((k) => k.tipe === 'Keluar').reduce((a, b) => a + Number(b.nominal || 0), 0);
+          const saldo = totalMasuk - totalKeluar;
+          const lunasCount = state.iuran.filter((i) => i.status === 'Lunas').length;
+
+          container.innerHTML = `
+            <div class="space-y-5">
+              <!-- Hero Banner -->
+              <div class="surface-card p-5 sm:p-7 relative overflow-hidden">
+                <div class="max-w-2xl">
+                  <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-500 mb-3">
+                    RT 01 / RW 01 · Dusun Pengkol · Jatiroto · Wonogiri
+                  </span>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Selamat Datang di Layanan RT Digital</h2>
+                  <p class="text-sm mb-5" style="color: var(--text-secondary);">
+                    Portal informasi, transparansi kas, berita Wonogiri terkini, peta wilayah, dan layanan administrasi warga dalam satu aplikasi yang ramah dan mudah digunakan.
+                  </p>
+                  <div class="flex flex-wrap gap-2.5">
+                    <button type="button" onclick="navigateTo('berita')" class="btn-amber">🔥 Berita Wonogiri</button>
+                    <button type="button" onclick="navigateTo('peta')" class="btn-ghost">🗺️ Peta Wilayah</button>
+                    <button type="button" onclick="openQrisModal()" class="btn-ghost">📱 Bayar Iuran QRIS</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4 Kartu Metrik -->
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="surface-card p-4">
+                  <div class="text-xs font-semibold mb-1" style="color: var(--text-secondary);">Saldo Kas RT</div>
+                  <div class="text-lg sm:text-xl font-extrabold text-emerald-500">${formatRupiah(saldo)}</div>
+                </div>
+                <div class="surface-card p-4">
+                  <div class="text-xs font-semibold mb-1" style="color: var(--text-secondary);">Iuran Lunas</div>
+                  <div class="text-lg sm:text-xl font-extrabold text-amber-500">${lunasCount} / ${state.iuran.length}</div>
+                </div>
+                <div class="surface-card p-4">
+                  <div class="text-xs font-semibold mb-1" style="color: var(--text-secondary);">Pengajuan Surat</div>
+                  <div class="text-lg sm:text-xl font-extrabold">${state.surat.length}</div>
+                </div>
+                <div class="surface-card p-4">
+                  <div class="text-xs font-semibold mb-1" style="color: var(--text-secondary);">Aduan Warga</div>
+                  <div class="text-lg sm:text-xl font-extrabold">${state.aduan.length}</div>
+                </div>
+              </div>
+
+              <!-- Ringkasan Cepat -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="surface-card p-5">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold">📣 Pengumuman Terbaru</h3>
+                    <button type="button" onclick="navigateTo('pengumuman')" class="text-xs font-semibold text-amber-500">Lihat semua →</button>
+                  </div>
+                  ${state.pengumuman.slice(0, 2).map((p) => `
+                    <div class="surface-soft p-3 mb-2 last:mb-0">
+                      <div class="font-bold text-sm">${escapeHtml(p.judul)}</div>
+                      <div class="text-xs mt-0.5" style="color: var(--text-secondary);">${escapeHtml(p.isi)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="surface-card p-5">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold">🛡️ Jadwal Ronda</h3>
+                    <button type="button" onclick="navigateTo('ronda')" class="text-xs font-semibold text-amber-500">Lihat jadwal →</button>
+                  </div>
+                  ${state.ronda.slice(0, 3).map((r) => `
+                    <div class="surface-soft p-3 mb-2 last:mb-0 flex items-center justify-between gap-2 text-xs">
+                      <span class="font-bold text-amber-500">${escapeHtml(r.hari)}</span>
+                      <span style="color: var(--text-secondary);">${escapeHtml(r.regu)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case 'berita': {
+          const list = (state.berita || []).filter((b) => {
+            const q = beritaQuery.toLowerCase();
+            if (!q) return true;
+            return b.judul.toLowerCase().includes(q) || b.media.toLowerCase().includes(q) || b.kategori.toLowerCase().includes(q);
+          });
+          container.innerHTML = `
+            <div class="space-y-5">
+              <div class="surface-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 mb-2">TRENDING & VIRAL · RT 01</span>
+                  <h2 class="text-xl sm:text-2xl font-extrabold">Berita Sosmed</h2>
+                  <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Berita terbaru seputar Kabupaten Wonogiri & Kecamatan Jatiroto — klik tombol untuk langsung ke web beritanya.</p>
+                </div>
+                <span class="self-start sm:self-center text-xs font-bold px-3 py-1.5 rounded-full surface-soft">RT 01 / RW 01</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="search" class="app-input" placeholder="Cari judul, sumber, atau kategori..." value="${escapeHtml(beritaQuery)}" oninput="beritaQuery=this.value; renderPage();" />
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${list.length === 0 ? `<div class="surface-card p-6 text-center text-sm md:col-span-2" style="color: var(--text-secondary);">Berita tidak ditemukan.</div>` : list.map((b) => `
+                  <article class="surface-card p-5 flex flex-col justify-between gap-4">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-3 text-xs">
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 font-semibold">${escapeHtml(b.kategori)}</span>
+                        <span style="color: var(--text-secondary);">${escapeHtml(b.media)} · ${escapeHtml(b.waktu)}</span>
+                      </div>
+                      <h3 class="text-base sm:text-lg font-extrabold leading-snug mb-2">${escapeHtml(b.judul)}</h3>
+                      <p class="text-xs sm:text-sm line-clamp-3" style="color: var(--text-secondary);">${escapeHtml(b.ringkasan)}</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border);">
+                      ${isSafeUrl(b.url) ? `<a href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="btn-amber !py-2 !px-4 text-xs">Buka Web Berita ↗</a>` : `<span class="text-xs text-red-400">URL tidak valid</span>`}
+                      <button type="button" onclick="openConfirmModal('Hapus Berita', 'Hapus berita ini dari daftar?', () => { state.berita = state.berita.filter(x => x.id !== '${b.id}'); saveState(); renderPage(); })" class="btn-danger-soft">Hapus</button>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case 'peta': {
+          container.innerHTML = `
+            <div class="space-y-5">
+              <div class="surface-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 mb-2">GEOSPASIAL · RT 01</span>
+                  <h2 class="text-xl sm:text-2xl font-extrabold">Peta Wilayah RT 01 / RW 01</h2>
+                  <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Lokasi Dusun Pengkol, Kecamatan Jatiroto, Kabupaten Wonogiri di Google Maps.</p>
+                </div>
+                <span class="self-start sm:self-center text-xs font-bold px-3 py-1.5 rounded-full surface-soft">RT 01 / RW 01</span>
+              </div>
+
+              <div class="surface-card overflow-hidden">
+                <div class="p-4 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-color: var(--border);">
+                  <div>
+                    <div class="text-sm font-bold">Dusun Pengkol, Jatiroto, Wonogiri, Jawa Tengah</div>
+                    <div class="text-xs" style="color: var(--text-secondary);">Titik acuan wilayah RT 01 / RW 01 di Google Maps.</div>
+                  </div>
+                  <a href="https://maps.google.com/?q=Jalan+Dusun+Pengkol,+Pengkol,+Kec.+Jatiroto,+Kabupaten+Wonogiri,+Jawa+Tengah+57692" target="_blank" rel="noopener noreferrer" class="btn-amber text-xs shrink-0">Buka di Google Maps ↗</a>
+                </div>
+                <div class="w-full h-[420px] sm:h-[500px] bg-slate-900">
+                  <iframe
+                    title="Peta Google Maps Dusun Pengkol Jatiroto Wonogiri"
+                    src="https://maps.google.com/maps?q=Jalan%20Dusun%20Pengkol,%20Pengkol,%20Kec.%20Jatiroto,%20Kabupaten%20Wonogiri,%20Jawa%20Tengah%2057692&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    class="w-full h-full border-0"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case 'pengurus': {
+          container.innerHTML = `
+            <div class="surface-card p-5">
+              <h2 class="text-lg font-bold mb-4">👥 Pengurus RT 01 / RW 01</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${state.pengurus.map((p) => `
+                  <div class="surface-soft p-4">
+                    <div class="text-xs font-bold text-amber-500 mb-1">${escapeHtml(p.jabatan)}</div>
+                    <div class="font-bold text-sm">${escapeHtml(p.nama)}</div>
+                    <div class="text-xs mt-1" style="color: var(--text-secondary);">${escapeHtml(p.kontak)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case 'pengumuman': {
+          container.innerHTML = `
+            <div class="surface-card p-5 space-y-3">
+              <h2 class="text-lg font-bold">📣 Pengumuman Resmi Warga</h2>
+              ${state.pengumuman.map((p) => `
+                <div class="surface-soft p-4">
+                  <div class="text-[11px] text-amber-500 font-semibold">${escapeHtml(p.tanggal)}</div>
+                  <div class="font-bold text-sm mt-0.5">${escapeHtml(p.judul)}</div>
+                  <p class="text-xs mt-1" style="color: var(--text-secondary);">${escapeHtml(p.isi)}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          break;
+        }
+
+        case 'agenda': {
+          container.innerHTML = `
+            <div class="surface-card p-5 space-y-3">
+              <h2 class="text-lg font-bold">📅 Agenda Kegiatan RT</h2>
+              ${state.agenda.map((a) => `
+                <div class="surface-soft p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-sm">${escapeHtml(a.judul)}</div>
+                    <div class="text-xs" style="color: var(--text-secondary);">Lokasi: ${escapeHtml(a.lokasi)}</div>
+                  </div>
+                  <span class="text-xs font-bold text-amber-500">${escapeHtml(a.tanggal)}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          break;
+        }
+
+        case 'ronda': {
+          container.innerHTML = `
+            <div class="surface-card p-5 space-y-3">
+              <h2 class="text-lg font-bold">🛡️ Jadwal Ronda Malam</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${state.ronda.map((r) => `
+                  <div class="surface-soft p-4">
+                    <div class="text-xs font-bold text-amber-500 mb-1">${escapeHtml(r.hari)}</div>
+                    <div class="text-xs" style="color: var(--text-secondary);">${escapeHtml(r.regu)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case 'iuran': {
+          const list = state.iuran.filter((i) => iuranFilter === 'Semua' || i.status === iuranFilter);
+          container.innerHTML = `
+            <div class="surface-card p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-lg font-bold">💳 Iuran Warga</h2>
+                <button type="button" onclick="openQrisModal()" class="btn-amber text-xs">📱 Bayar via QRIS</button>
+              </div>
+              <div class="flex gap-2">
+                ${['Semua', 'Lunas', 'Belum'].map((f) => `
+                  <button type="button" onclick="iuranFilter='${f}'; renderPage();" class="${iuranFilter === f ? 'btn-amber' : 'btn-ghost'} text-xs !py-1.5 !px-3">${f}</button>
+                `).join('')}
+              </div>
+              <div class="space-y-2">
+                ${list.map((i) => `
+                  <div class="surface-soft p-3.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div>
+                      <div class="font-bold">${escapeHtml(i.nama)}</div>
+                      <div class="text-[11px]" style="color: var(--text-secondary);">${escapeHtml(i.bulan)} · ${formatRupiah(i.nominal)}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${i.status === 'Lunas' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">${escapeHtml(i.status)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case 'kas': {
+          container.innerHTML = `
+            <div class="surface-card p-5 space-y-3">
+              <h2 class="text-lg font-bold">💰 Laporan Kas RT</h2>
+              ${state.kas.map((k) => `
+                <div class="surface-soft p-3.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                  <div>
+                    <div class="font-bold">${escapeHtml(k.keterangan)}</div>
+                    <div class="text-[11px]" style="color: var(--text-secondary);">${escapeHtml(k.tanggal)} · ${escapeHtml(k.tipe)}</div>
+                  </div>
+                  <div class="font-bold ${k.tipe === 'Masuk' ? 'text-emerald-500' : 'text-red-400'}">${k.tipe === 'Masuk' ? '+' : '-'}${formatRupiah(k.nominal)}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          break;
+        }
+
+        case 'umkm': {
+          container.innerHTML = `
+            <div class="surface-card p-5 space-y-3">
+              <h2 class="text-lg font-bold">🏪 UMKM Warga</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${state.umkm.map((u) => `
+                  <div class="surface-soft p-4">
+                    <span class="text-[10px] font-bold uppercase text-amber-500">${escapeHtml(u.kategori)}</span>
+                    <div class="font-bold text-sm mt-0.5">${escapeHtml(u.nama)}</div>
+                    <div class="text-xs" style="color: var(--text-secondary);">${escapeHtml(u.pemilik)} · ${escapeHtml(u.kontak)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case 'surat': {
+          container.innerHTML = `
+            <div class="surface-card p-5 space-y-3">
+              <h2 class="text-lg font-bold">📄 Layanan Surat</h2>
+              ${state.surat.map((s) => `
+                <div class="surface-soft p-3.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                  <div>
+                    <div class="font-bold">${escapeHtml(s.jenis)}</div>
+                    <div class="text-[11px]" style="color: var(--text-secondary);">${escapeHtml(s.pemohon)} · ${escapeHtml(s.tanggal)}</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-500">${escapeHtml(s.status)}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          break;
+        }
+
+        case 'tamu': {
+          container.innerHTML = `
+            <div class="surface-card p-5 space-y-3">
+              <h2 class="text-lg font-bold">📝 Lapor Tamu</h2>
+              ${state.tamu.map((t) => `
+                <div class="surface-soft p-3.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                  <div>
+                    <div class="font-bold">${escapeHtml(t.nama)}</div>
+                    <div class="text-[11px]" style="color: var(--text-secondary);">${escapeHtml(t.tanggal)} · ${escapeHtml(t.keperluan)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          break;
+        }
+
+        case 'aduan': {
+          container.innerHTML = `
+            <div class="surface-card p-5 space-y-3">
+              <h2 class="text-lg font-bold">📢 Aduan Warga</h2>
+              ${state.aduan.map((a) => `
+                <div class="surface-soft p-3.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                  <div>
+                    <div class="font-bold">${escapeHtml(a.isi)}</div>
+                    <div class="text-[11px]" style="color: var(--text-secondary);">${escapeHtml(a.pelapor)} · ${escapeHtml(a.tanggal)}</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-500">${escapeHtml(a.status)}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          break;
+        }
+
+        case 'galeri': {
+          container.innerHTML = `
+            <div class="surface-card p-5 space-y-4">
+              <h2 class="text-lg font-bold">🖼️ Galeri Kegiatan</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${state.galeri.map((g) => `
+                  <div class="surface-soft overflow-hidden">
+                    <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.judul)}" onerror="this.src=GALLERY_FALLBACK_SVG" class="w-full h-44 object-cover" />
+                    <div class="p-3 text-xs font-bold">${escapeHtml(g.judul)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case 'darurat': {
+          container.innerHTML = `
+            <div class="surface-card p-5 space-y-3">
+              <h2 class="text-lg font-bold">🚨 Kontak Darurat</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${state.darurat.map((d) => `
+                  <div class="surface-soft p-4">
+                    <div class="font-bold text-sm">${escapeHtml(d.instansi)}</div>
+                    <div class="text-base font-extrabold text-amber-500 mt-1">${escapeHtml(d.nomor)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case 'auth': {
+          if (state.currentUser) {
+            container.innerHTML = `
+              <div class="auth-mobile-card">
+                <div class="auth-teal-header">
+                  <div class="text-4xl mb-1">✅</div>
+                  <h2 class="text-xl font-extrabold">${escapeHtml(state.currentUser.name)}</h2>
+                  <p class="text-xs opacity-90">${escapeHtml(state.currentUser.email)}</p>
+                </div>
+                <div class="auth-curve-body space-y-3 text-center">
+                  <div class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+                    Peran: ${escapeHtml(state.currentUser.role.toUpperCase())}
+                  </div>
+                  ${state.currentUser.role === 'admin' ? `<button type="button" onclick="navigateTo('admin')" class="auth-btn-teal">Buka Panel Admin</button>` : ''}
+                  <button type="button" onclick="logoutUser()" class="auth-btn-outline">Keluar dari Akun</button>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          if (authScreen === 'otp' && pendingOtp) {
+            container.innerHTML = `
+              <div class="auth-mobile-card">
+                <div class="auth-teal-header">
+                  <div class="text-4xl mb-1">🔒</div>
+                  <h2 class="text-xl font-extrabold">Verifikasi OTP</h2>
+                  <p class="text-xs opacity-90">Kode dikirim ke ${escapeHtml(pendingOtp.email)}</p>
+                </div>
+                <div class="auth-curve-body">
+                  <form onsubmit="verifyOtpCode(event)" class="space-y-4 text-center">
+                    <div class="text-sm font-bold text-teal-700">Sisa Waktu: <span id="otpTimerDisplay">05:00</span></div>
+                    <div class="flex justify-center gap-2">
+                      ${[0,1,2,3,4,5].map(() => `<input type="text" maxlength="1" class="auth-otp-box" oninput="if(this.value && this.nextElementSibling) this.nextElementSibling.focus()" />`).join('')}
+                    </div>
+                    <button type="submit" class="auth-btn-teal">Konfirmasi Kode</button>
+                    <button type="button" onclick="authScreen='login'; stopOtpTimer(); renderPage();" class="auth-btn-outline">Kembali</button>
+                  </form>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          if (authScreen === 'signup') {
+            container.innerHTML = `
+              <div class="auth-mobile-card">
+                <div class="auth-teal-header">
+                  <h2 class="text-xl font-extrabold">Daftar Akun Warga</h2>
+                  <p class="text-xs opacity-90">Buat akun dengan NIK & Sandi</p>
+                </div>
+                <div class="auth-curve-body">
+                  <form onsubmit="submitSignupAccount(event)" class="space-y-3">
+                    <input id="regNama" type="text" class="auth-pill-input" placeholder="Nama Lengkap (KTP)" required />
+                    <input id="regNik" type="text" maxlength="16" class="auth-pill-input" placeholder="NIK 16 Digit Angka" required />
+                    <input id="regEmail" type="email" class="auth-pill-input" placeholder="Email Google Aktif" required />
+                    <input id="regPassword" type="password" class="auth-pill-input" placeholder="Buat Sandi Akun" required />
+                    <button type="submit" class="auth-btn-teal">Buat Akun</button>
+                    <button type="button" onclick="authScreen='login'; renderPage();" class="auth-btn-outline">Kembali ke Login</button>
+                  </form>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          if (authScreen === 'reset') {
+            container.innerHTML = `
+              <div class="auth-mobile-card">
+                <div class="auth-teal-header">
+                  <h2 class="text-xl font-extrabold">Ubah / Reset Sandi</h2>
+                  <p class="text-xs opacity-90">Perbarui sandi akun warga kapan saja</p>
+                </div>
+                <div class="auth-curve-body">
+                  <form onsubmit="submitResetPassword(event)" class="space-y-3">
+                    <input id="resetEmail" type="text" class="auth-pill-input" placeholder="Email atau NIK terdaftar" required />
+                    <input id="resetNewPass" type="password" class="auth-pill-input" placeholder="Sandi Baru" required />
+                    <button type="submit" class="auth-btn-teal">Simpan Sandi Baru</button>
+                    <button type="button" onclick="authScreen='login'; renderPage();" class="auth-btn-outline">Kembali ke Login</button>
+                  </form>
+                </div>
+              </div>
+            `;
+            break;
+          }
+
+          container.innerHTML = `
+            <div class="auth-mobile-card">
+              <div class="auth-teal-header">
+                <div class="text-2xl font-extrabold tracking-tight">RT 01 · PENGKOL</div>
+                <p class="text-xs opacity-90 mt-1">Sistem Layanan Informasi Digital</p>
+              </div>
+              <div class="auth-curve-body space-y-4">
+                <div class="grid grid-cols-3 bg-slate-200 rounded-full p-1 gap-1 text-[11px] font-bold">
+                  <button type="button" onclick="authLoginMode='password'; renderPage();" class="rounded-full py-1.5 ${authLoginMode === 'password' ? 'bg-teal-700 text-white' : 'text-slate-600'}">Sandi</button>
+                  <button type="button" onclick="authLoginMode='nik'; renderPage();" class="rounded-full py-1.5 ${authLoginMode === 'nik' ? 'bg-teal-700 text-white' : 'text-slate-600'}">NIK Cepat</button>
+                  <button type="button" onclick="authLoginMode='admin'; renderPage();" class="rounded-full py-1.5 ${authLoginMode === 'admin' ? 'bg-teal-700 text-white' : 'text-slate-600'}">Admin</button>
+                </div>
+
+                ${authLoginMode === 'password' ? `
+                  <form onsubmit="submitLoginPassword(event)" class="space-y-3">
+                    <input id="loginIdentity" type="text" class="auth-pill-input" placeholder="Email atau NIK (demo: budi.warga01@gmail.com)" required />
+                    <input id="loginPassword" type="password" class="auth-pill-input" placeholder="Sandi (demo: password123)" required />
+                    <div class="text-right">
+                      <button type="button" onclick="authScreen='reset'; renderPage();" class="text-xs font-semibold text-teal-700">Lupa / Ubah Sandi?</button>
+                    </div>
+                    <button type="submit" class="auth-btn-teal">Masuk</button>
+                    <button type="button" onclick="triggerGoogleOtp('loginIdentity')" class="auth-btn-outline">Login dengan Google (OTP)</button>
+                    <button type="button" onclick="authScreen='signup'; renderPage();" class="w-full text-xs font-bold text-teal-700 pt-1">Belum punya akun? Daftar Akun</button>
+                  </form>
+                ` : authLoginMode === 'nik' ? `
+                  <form onsubmit="submitLoginNikOnly(event)" class="space-y-3">
+                    <input id="loginNikOnly" type="text" maxlength="16" class="auth-pill-input" placeholder="NIK 16 Digit Angka" required />
+                    <input id="loginNamaOnly" type="text" class="auth-pill-input" placeholder="Nama Lengkap Warga" required />
+                    <button type="submit" class="auth-btn-teal">Masuk Cepat dengan NIK</button>
+                  </form>
+                ` : `
+                  <form onsubmit="submitAdminLogin(event)" class="space-y-3">
+                    <input id="adminUserInput" type="text" class="auth-pill-input" placeholder="Username Admin (admin)" required />
+                    <input id="adminPassInput" type="password" class="auth-pill-input" placeholder="Sandi Admin (admin123)" required />
+                    <button type="submit" class="auth-btn-teal">Masuk Panel Admin</button>
+                  </form>
+                `}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case 'admin': {
+          if (!state.currentUser || state.currentUser.role !== 'admin') {
+            container.innerHTML = `
+              <div class="surface-card p-6 text-center max-w-md mx-auto">
+                <div class="text-4xl mb-2">🔒</div>
+                <h2 class="text-lg font-bold mb-1">Akses Khusus Admin</h2>
+                <p class="text-xs mb-4" style="color: var(--text-secondary);">Halaman ini hanya dapat diakses oleh Administrator RT 01. Silakan login melalui tab Admin.</p>
+                <button type="button" onclick="authLoginMode='admin'; navigateTo('auth');" class="btn-amber">Masuk sebagai Admin</button>
+              </div>
+            `;
+            break;
+          }
+          const sessions = Array.isArray(state.deviceSessions) ? state.deviceSessions : [];
+          container.innerHTML = `
+            <div class="space-y-5">
+              <div class="surface-card p-4 sm:p-5">
+                <h2 class="text-base font-bold mb-1">⚙️ Panel Admin RT 01</h2>
+                <p class="text-xs mb-4" style="color: var(--text-secondary);">Atur tarif acuan iuran bulanan yang tersinkronisasi otomatis ke tampilan QRIS.</p>
+                <form onsubmit="updateTarifIuran(event)" class="flex flex-col sm:flex-row gap-3 items-start sm:items-end">
+                  <div class="w-full sm:w-64">
+                    <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Tarif Iuran Bulanan (Rp)</label>
+                    <input id="adminTarifInput" type="number" min="1000" step="500" class="app-input" value="${state.tarifIuran}" required />
+                  </div>
+                  <button type="submit" class="btn-amber">Simpan Tarif & Sinkron QRIS</button>
+                </form>
+              </div>
+
+              <div class="surface-card overflow-x-auto">
+                <div class="p-4 border-b flex items-center justify-between gap-2" style="border-color: var(--border);">
+                  <div>
+                    <h3 class="text-sm font-bold">💻 Monitoring Perangkat Login</h3>
+                    <p class="text-[11px]" style="color: var(--text-secondary);">Pantau nama perangkat, waktu masuk/keluar (tanggal, jam, detik), dan logout paksa perangkat tidak wajar.</p>
+                  </div>
+                  <span class="text-xs font-semibold shrink-0" style="color: var(--text-secondary);">${sessions.length} sesi</span>
+                </div>
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b uppercase text-[11px]" style="border-color: var(--border); color: var(--text-secondary);">
+                      <th class="p-3.5">Pengguna</th>
+                      <th class="p-3.5">Nama Perangkat</th>
+                      <th class="p-3.5">Masuk (Tgl/Jam/Detik)</th>
+                      <th class="p-3.5">Keluar (Tgl/Jam/Detik)</th>
+                      <th class="p-3.5">Status</th>
+                      <th class="p-3.5 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${sessions.length === 0 ? `
+                      <tr><td colspan="6" class="p-4 text-center text-xs" style="color: var(--text-secondary);">Belum ada riwayat perangkat login.</td></tr>
+                    ` : sessions.map((s) => `
+                      <tr class="border-b last:border-b-0" style="border-color: var(--border);">
+                        <td class="p-3.5">
+                          <div class="font-bold">${escapeHtml(s.userName)}</div>
+                          <div class="text-[11px]" style="color: var(--text-muted);">${escapeHtml(s.role.toUpperCase())} · ${escapeHtml(s.email)}</div>
+                        </td>
+                        <td class="p-3.5 font-medium whitespace-nowrap">${escapeHtml(s.deviceName)}</td>
+                        <td class="p-3.5 font-mono text-xs text-emerald-500 whitespace-nowrap">${escapeHtml(s.loginTime)}</td>
+                        <td class="p-3.5 font-mono text-xs whitespace-nowrap" style="color: var(--text-secondary);">${escapeHtml(s.logoutTime)}</td>
+                        <td class="p-3.5 whitespace-nowrap">
+                          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${s.status === 'Aktif' ? 'bg-emerald-500/15 text-emerald-500' : (s.status === 'Dikeluarkan Admin' ? 'bg-red-500/15 text-red-500' : 'bg-slate-500/15 text-slate-400')}">${escapeHtml(s.status)}</span>
+                        </td>
+                        <td class="p-3.5 text-right whitespace-nowrap">
+                          ${s.status === 'Aktif' ? `<button type="button" onclick="forceLogoutDevice('${s.id}')" class="btn-danger-soft">Logout Paksa</button>` : `<span class="text-[11px]" style="color: var(--text-muted);">-</span>`}
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        case 'log': {
+          const logs = Array.isArray(state.logs) ? state.logs : [];
+          container.innerHTML = `
+            <div class="surface-card p-4 sm:p-5">
+              <h2 class="text-base font-bold mb-3">📋 Log Aktivitas Admin</h2>
+              <div class="space-y-2">
+                ${logs.length === 0 ? `<p class="text-xs" style="color: var(--text-secondary);">Belum ada log aktivitas.</p>` : logs.map((l) => `
+                  <div class="surface-soft p-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <span>${escapeHtml(l.aksi)}</span>
+                    <span class="font-mono text-[11px]" style="color: var(--text-muted);">${escapeHtml(l.waktu)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        default: {
+          container.innerHTML = `
+            <div class="surface-card p-6">
+              <h2 class="text-lg font-bold mb-1">Selamat Datang di Layanan RT Digital</h2>
+              <p class="text-sm" style="color: var(--text-secondary);">RT 01 / RW 01 · Dusun Pengkol · Jatiroto · Wonogiri</p>
+            </div>
+          `;
+          break;
+        }
+      }
+    }
+
+    updateHeaderAuth();
+    renderNavigation();
+    renderPage();
+  </script>
+</body>
+</html>
